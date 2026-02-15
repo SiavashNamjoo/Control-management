@@ -16,7 +16,8 @@ A professional Laravel-based Site Management Panel with layered architecture.
 4. Run `php artisan key:generate`
 5. Run `php artisan migrate`
 6. Run `php artisan db:seed`
-7. Run `npm install && npm run build`
+7. Run `php artisan storage:link` (for logo, banner, product uploads)
+8. Run `npm install && npm run build`
 
 ## Admin Panel
 

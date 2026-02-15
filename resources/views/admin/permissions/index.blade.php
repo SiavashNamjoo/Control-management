@@ -4,24 +4,26 @@
 @section('page-title', 'Permissions')
 
 @section('content')
-<div class="permissions-index">
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Slug</th>
-                <th>Roles</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($permissions as $permission)
+<div class="card">
+    <div class="table-wrap">
+        <table>
+            <thead>
                 <tr>
-                    <td>{{ $permission->name }}</td>
-                    <td>{{ $permission->slug }}</td>
-                    <td>{{ $permission->roles->pluck('name')->join(', ') }}</td>
+                    <th>Name</th>
+                    <th>Slug</th>
+                    <th>Roles</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach($permissions as $permission)
+                    <tr>
+                        <td>{{ $permission->name }}</td>
+                        <td>{{ $permission->slug }}</td>
+                        <td>{{ $permission->roles->pluck('name')->join(', ') }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
 </div>
 @endsection

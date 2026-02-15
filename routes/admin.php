@@ -11,6 +11,11 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\PageTextController;
+use App\Http\Controllers\Admin\BrandingController;
+use App\Http\Controllers\Admin\BannerController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ContactController;
 use Illuminate\Support\Facades\Route;
 
 $prefix = config('admin.path', 'admin');
@@ -35,6 +40,14 @@ Route::prefix($prefix)->name('admin.')->group(function () {
         Route::resource('permissions', PermissionController::class)->only(['index', 'update']);
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::get('page-text', [PageTextController::class, 'index'])->name('page-text.index');
+        Route::put('page-text', [PageTextController::class, 'update'])->name('page-text.update');
+        Route::get('branding', [BrandingController::class, 'index'])->name('branding.index');
+        Route::put('branding', [BrandingController::class, 'update'])->name('branding.update');
+        Route::get('banner', [BannerController::class, 'index'])->name('banner.index');
+        Route::put('banner', [BannerController::class, 'update'])->name('banner.update');
+        Route::resource('products', ProductController::class);
+        Route::resource('contacts', ContactController::class)->only(['index', 'show', 'destroy']);
         Route::get('activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
         Route::resource('backups', BackupController::class)->only(['index', 'store', 'destroy']);
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');

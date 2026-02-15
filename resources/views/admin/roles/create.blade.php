@@ -4,31 +4,32 @@
 @section('page-title', 'Create Role')
 
 @section('content')
-<div class="roles-create">
+<div class="card">
+    <div class="card-header">Create Role</div>
     <form action="{{ route('admin.roles.store') }}" method="POST">
         @csrf
-        <div>
-            <label for="name">Name</label>
-            <input type="text" name="name" id="name" value="{{ old('name') }}" required>
+        <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" name="name" id="name" class="form-input" value="{{ old('name') }}" required>
         </div>
-        <div>
-            <label for="slug">Slug</label>
-            <input type="text" name="slug" id="slug" value="{{ old('slug') }}" required>
+        <div class="form-group">
+            <label for="slug" class="form-label">Slug</label>
+            <input type="text" name="slug" id="slug" class="form-input" value="{{ old('slug') }}" required>
         </div>
-        <div>
-            <label for="description">Description</label>
-            <textarea name="description" id="description">{{ old('description') }}</textarea>
+        <div class="form-group">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="description" id="description" class="form-textarea" rows="2">{{ old('description') }}</textarea>
         </div>
-        <div>
-            <label>Permissions</label>
+        <div class="form-group">
+            <label class="form-label">Permissions</label>
             @foreach($permissions as $permission)
-                <label>
-                    <input type="checkbox" name="permissions[]" value="{{ $permission->id }}">
-                    {{ $permission->name }}
+                <label class="login-remember" style="display: block; margin-bottom: 0.25rem;">
+                    <input type="checkbox" name="permissions[]" value="{{ $permission->id }}"> {{ $permission->name }}
                 </label>
             @endforeach
         </div>
-        <button type="submit">Create</button>
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a href="{{ route('admin.roles.index') }}" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 @endsection

@@ -7,7 +7,7 @@
     <title>@yield('title', 'Admin') - {{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="admin-panel">
     <div class="admin-wrapper">
         @include('layouts.components.sidebar')
         <main class="admin-main">
